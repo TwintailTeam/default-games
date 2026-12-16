@@ -1,0 +1,75 @@
+assets:
+  game_icon_url: "https://cdn2.steamgriddb.com/icon/9d435d2e017f7a7384f4e1c6a6f2d169.png"
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/926b135e989f39d73ffc72914d499788.png"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_RAW
+  patch_mode: GAME_DOWNLOAD_MODE_RAW
+  repair_mode: GAME_DOWNLOAD_MODE_RAW
+  preload_mode: GAME_DOWNLOAD_MODE_RAW
+paths:
+  screenshots_path: "%game%/Client/Saved/ScreenShot"
+  engine_log_path: "%game%/Client/Saved/Logs"
+graphics_api:
+  - display_name: "DirectX 11"
+    engine_argument: "-dx11"
+  - display_name: "DirectX 12"
+    engine_argument: "-dx12"
+scenarios:
+  - name: "SD"
+    description: "Standard textures. Smallest download, suited for entry level GPUs."
+    id: "sd"
+    launch_arguments: "-krqlv=sd"
+  - name: "HD"
+    description: "High definition textures. The default, suited for mid range GPUs."
+    id: "hd"
+    launch_arguments: "-krqlv=hd"
+    default: true
+  - name: "UHD"
+    description: "Ultra high definition textures. Largest download, suited for high end GPUs."
+    id: "uhd"
+    launch_arguments: "-krqlv=uhd"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+xxmi:
+  mi_name: "wwmi"
+  loader_type: GAME_XXMI_LOAD_INJECT
+features:
+  xxmi: true
+  graphics_api: true
+  scenario_config: true
+  winetricks_fixes: true
+  steam_importable: true
+  proton_compat_fixes: true
+  keqing_unlock: true
+  disable_umu: true
+  multiple_scenarios_allowed: true
+  enable_preload: true
+  enable_repair: true
+  enable_patch: true
+  discord_rpc: true
+  discord_linking: true
+winetricks_verbs: ["vcrun2022", "corefonts", "d3dcompiler_47"]
+steam:
+  appid_txt_path: "Client/Binaries/Win64/steam_appid.txt"
+  steamapi64_dll_path: "Client/Binaries/Win64/steam_api64.dll"
+proton_compat_verbs: ["noopwr", "noxalia"]
+keqing_unlock_options: ["72", "90", "120"]
+discord:
+  detectable_client_id: "1247227126416146462"
+developer:
+  developer_name: "Kuro Games"
+  publisher_name: "Kuro Games"
+  developer_website_url: "https://www.kurogames.com"
+  publisher_website_url: "https://www.kurogames.com"
+regions:
+  global:
+    display_name: "Wuthering Waves"
+    description: "A story-rich open-world action RPG with a high degree of freedom. You wake from your slumber as Rover, joined by a vibrant cast of Resonators on a journey to reclaim your lost memories."
+    developer:
+      game_community_url: "https://discord.gg/wutheringwaves"
+  cn:
+    display_name: "鸣潮"
+    description: "《鸣潮》是一款开放世界动作游戏，主打高自由度的动作战斗玩法与丰富多样的开放世界探索。而你，在这个世界苏醒的漂泊者，将在找回记忆、寻找自我身份的同时结识无数的共鸣者同伴，并和伙伴一起踏上跨越悲鸣的旅途。"
+    developer:
+      game_community_url: "https://www.kurobbs.com/mc/official"

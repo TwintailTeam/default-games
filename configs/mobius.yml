@@ -1,0 +1,35 @@
+providers:
+  - hoyo
+  - kuro
+  - gryphline
+  - yostar
+  - netmarble
+  - aethergazer
+http:
+  connect_timeout_ms: 10000
+  request_timeout_ms: 60000
+  retries: 5
+  retry_delay_ms: 750
+  user_agent: "mobius/1.0"
+repositories:
+  games:
+    message: TwintailManifest
+    append:
+      field: game_manifest.version_list
+      key: version
+    output:
+      version: 2
+      name: "Default Games"
+      description: "Repository of games officially provided by TwintailTeam"
+      authors: ["TwintailTeam"]
+      manifests: "@manifests"
+      entries: "@entries"
+    group_by: game_key
+    group:
+      key: "@key"
+      name: "@name"
+      regions: "@members"
+    entry:
+      display_name: "@region_name"
+      id: "@id"
+      servers: "@servers"

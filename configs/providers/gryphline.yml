@@ -1,0 +1,76 @@
+http:
+  user_agent: "Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.8 Chrome/87.0.4280.144 Safari/537.36"
+regions:
+  global:
+    name: Global
+    vars:
+      api: "https://launcher.gryphline.com/api"
+      beyond_appcode: "YDUTE5gscDZ229CW"
+      channel: "6"
+      sub_channel: "6"
+      language: "en-us"
+  cn:
+    name: China
+    vars:
+      api: "https://launcher.hypergryph.com/api"
+      beyond_appcode: "6LL0KJuqHBVz33WK"
+      ark_appcode: "GzD1CpaWgmSq1wew"
+      channel: "1"
+      sub_channel: "1"
+      language: "zh-cn"
+catalog:
+  mode: static
+  entries:
+    beyond:
+      vars:
+        appcode: "${beyond_appcode}"
+    ark:
+      vars:
+        appcode: "${ark_appcode}"
+      regions:
+        cn: {}
+sources:
+  latest:
+    url: "${api}/game/get_latest?appcode=${appcode}&channel=${channel}&sub_channel=${sub_channel}"
+    required: true
+  launcher:
+    url: "${api}/proxy/web/batch_proxy"
+    method: POST
+    headers:
+      authority: "launcher.gryphline.com"
+    body:
+      proxy_reqs:
+        - kind: get_sidebar
+          get_sidebar_req: &request
+            appcode: "${appcode}"
+            language: "${language}"
+            channel: "${channel}"
+            sub_channel: "${sub_channel}"
+            platform: Windows
+            source: launcher
+        - kind: get_single_ent
+          get_single_ent_req: *request
+        - kind: get_main_bg_image
+          get_main_bg_image_req: *request
+        - kind: get_banner
+          get_banner_req: *request
+        - kind: get_announcement
+          get_announcement_req: *request
+  preload:
+    url: "${api}/game/get_latest?appcode=${appcode}&channel=${channel}&sub_channel=${sub_channel}&version=${from_version}"
+    entries: [beyond]
+    params:
+      from_version: "latest.version"
+  patch:
+    url: "${api}/game/get_latest?appcode=${appcode}&channel=${channel}&sub_channel=${sub_channel}&version=${from_version}"
+    entries: [beyond]
+    probe:
+      vary: from_version
+      from: "latest.version"
+      walk: minor_lines
+      lines: 4
+      wrap: 20
+      concurrency: 8
+      attempts: 60
+      stop_after: 1
+      filter: "patch exists"

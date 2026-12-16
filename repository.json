@@ -1,0 +1,252 @@
+{
+  "version": 2,
+  "name": "Default Games",
+  "description": "Repository of games officially provided by TwintailTeam",
+  "authors": [
+    "TwintailTeam"
+  ],
+  "manifests": [
+    "hyg_global.ttm",
+    "abc_global.ttm",
+    "nap_global.ttm",
+    "hkrpg_global.ttm",
+    "hk4e_global.ttm",
+    "bh3_global.ttm",
+    "hyg_cn.ttm",
+    "abc_cn.ttm",
+    "nap_cn.ttm",
+    "hkrpg_cn.ttm",
+    "hk4e_cn.ttm",
+    "bh3_cn.ttm",
+    "aki_global.ttm",
+    "haru_global.ttm",
+    "aki_cn.ttm",
+    "haru_cn.ttm",
+    "beyond_global.ttm",
+    "beyond_cn.ttm",
+    "ark_cn.ttm",
+    "ark_global.ttm",
+    "ss_global.ttm",
+    "ark_jp.ttm",
+    "ss_jp.ttm",
+    "ark_kr.ttm",
+    "ss_kr.ttm",
+    "nanagb_global.ttm",
+    "aethergazer_global.ttm",
+    "aethergazer_cn.ttm"
+  ],
+  "entries": [
+    {
+      "key": "hyg",
+      "name": "Petit Planet",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "hyg_global"
+        },
+        {
+          "display_name": "China",
+          "id": "hyg_cn"
+        }
+      ]
+    },
+    {
+      "key": "abc",
+      "name": "Honkai Nexus Anima",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "abc_global"
+        },
+        {
+          "display_name": "China",
+          "id": "abc_cn"
+        }
+      ]
+    },
+    {
+      "key": "nap",
+      "name": "Zenless Zone Zero",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "nap_global"
+        },
+        {
+          "display_name": "China",
+          "id": "nap_cn"
+        }
+      ]
+    },
+    {
+      "key": "hkrpg",
+      "name": "Honkai Star Rail",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "hkrpg_global"
+        },
+        {
+          "display_name": "China",
+          "id": "hkrpg_cn"
+        }
+      ]
+    },
+    {
+      "key": "hk4e",
+      "name": "Genshin Impact",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "hk4e_global"
+        },
+        {
+          "display_name": "China",
+          "id": "hk4e_cn"
+        }
+      ]
+    },
+    {
+      "key": "bh3",
+      "name": "Honkai Impact 3rd",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "bh3_global",
+          "servers": [
+            {
+              "display_name": "Europe \u0026 Americas Servers",
+              "id": "glb_official"
+            },
+            {
+              "display_name": "JP Server",
+              "id": "jp_official"
+            },
+            {
+              "display_name": "KR Server",
+              "id": "kr_official"
+            },
+            {
+              "display_name": "SEA Server",
+              "id": "overseas_official"
+            },
+            {
+              "display_name": "Traditional Chinese Server",
+              "id": "asia_official"
+            }
+          ]
+        },
+        {
+          "display_name": "China",
+          "id": "bh3_cn"
+        }
+      ]
+    },
+    {
+      "key": "aki",
+      "name": "Wuthering Waves",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "aki_global"
+        },
+        {
+          "display_name": "China",
+          "id": "aki_cn"
+        }
+      ]
+    },
+    {
+      "key": "haru",
+      "name": "Punishing Gray Raven",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "haru_global"
+        },
+        {
+          "display_name": "China",
+          "id": "haru_cn"
+        }
+      ]
+    },
+    {
+      "key": "beyond",
+      "name": "Arknights Endfield",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "beyond_global"
+        },
+        {
+          "display_name": "China",
+          "id": "beyond_cn"
+        }
+      ]
+    },
+    {
+      "key": "ark",
+      "name": "Arknights",
+      "regions": [
+        {
+          "display_name": "China",
+          "id": "ark_cn"
+        },
+        {
+          "display_name": "Global",
+          "id": "ark_global"
+        },
+        {
+          "display_name": "Japan",
+          "id": "ark_jp"
+        },
+        {
+          "display_name": "Korea",
+          "id": "ark_kr"
+        }
+      ]
+    },
+    {
+      "key": "ss",
+      "name": "Stella Sora",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "ss_global"
+        },
+        {
+          "display_name": "Japan",
+          "id": "ss_jp"
+        },
+        {
+          "display_name": "Korea",
+          "id": "ss_kr"
+        }
+      ]
+    },
+    {
+      "key": "nanagb",
+      "name": "The Seven Deadly Sins Grand Cross",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "nanagb_global"
+        }
+      ]
+    },
+    {
+      "key": "aethergazer",
+      "name": "Aether Gazer",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "aethergazer_global"
+        },
+        {
+          "display_name": "China",
+          "id": "aethergazer_cn"
+        }
+      ]
+    }
+  ]
+}

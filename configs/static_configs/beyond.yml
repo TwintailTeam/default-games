@@ -1,0 +1,90 @@
+assets:
+  game_icon_url: "https://cdn2.steamgriddb.com/icon/ba8df6f0cd805cf14c67bace58fb0060.png"
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/9c9c19e67f8f780d141617a7ba01ca07.png"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+  patch_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+  repair_mode: GAME_DOWNLOAD_MODE_RAW
+  preload_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+paths:
+  main_executable: "Endfield.exe"
+graphics_api:
+  - display_name: "Vulkan"
+    engine_argument: "-force-vulkan"
+  - display_name: "DirectX 11"
+    engine_argument: "-force-d3d11"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+runner_recommends:
+  - runner_id: "proton_twintail"
+    recommended_versions: ["11.0-20261016-proton-twintail"]
+    target_os: OS_LINUX
+    target_arch: ARCH_X86_64
+  - runner_id: "proton_cachyos"
+    recommended_versions: ["11.0-20261015-proton-cachyos"]
+    target_os: OS_LINUX
+    target_arch: ARCH_X86_64
+  - runner_id: "proton_ge"
+    recommended_versions: ["11.12-proton-ge"]
+    target_os: OS_LINUX
+    target_arch: ARCH_X86_64
+  - runner_id: "proton_dw"
+    recommended_versions: ["11.0-17-proton-dw"]
+    target_os: OS_LINUX
+    target_arch: ARCH_X86_64
+  - runner_id: "proton_anime"
+    recommended_versions: ["11.7-proton-anime"]
+    target_os: OS_LINUX
+    target_arch: ARCH_X86_64
+xxmi:
+  mi_name: "efmi"
+  loader_type: GAME_XXMI_LOAD_INJECT
+features:
+  xxmi: true
+  graphics_api: true
+  runner_recommendations: true
+  runner_recommends_required: true
+  steam_importable: true
+  proton_compat_fixes: true
+  runner_recommends_minimum: true
+  disable_umu: true
+  enable_preload: true
+  enable_repair: true
+  enable_patch: true
+  enable_suspend_start: true
+  discord_rpc: true
+  discord_linking: true
+suspend_start:
+  launch_target_path: "%appdatapath%/Games.exe"
+  reparent_process_target_path: "%game%/%gamexepath%"
+steam:
+  steamapi64_dll_path: "steam_api64.dll"
+proton_compat_verbs: ["noxalia"]
+discord:
+  detectable_client_id: "1461154307171811401"
+regions:
+  global:
+    display_name: "Arknights Endfield"
+    description: "A 3D real-time strategy RPG from Gryphline. You take on the role of the Endministrator of Endfield Industries, explore Talos-II, and defend and expand the frontiers of human civilization."
+    developer:
+      developer_name: "Hypergryph"
+      publisher_name: "Gryphline"
+      developer_website_url: "https://www.hypergryph.com"
+      publisher_website_url: "https://www.gryphline.com"
+      game_community_url: "https://www.skport.com/game/endfield?cateId=1006"
+    paths:
+      engine_log_path: "%localappdatalow%/Gryphline/Endfield"
+      engine_crash_dumps_path: "%temp%/Gryphline/Endfield"
+  cn:
+    display_name: "明日方舟终末地"
+    description: "《明日方舟：终末地》是一款3D即时策略RPG，玩家将作为终末地工业的管理员，逐步探索塔卫二，揭开属于这颗星球的秘密，保卫和拓展人类文明的边疆。"
+    developer:
+      developer_name: "Hypergryph"
+      publisher_name: "Hypergryph"
+      developer_website_url: "https://www.hypergryph.com"
+      publisher_website_url: "https://www.hypergryph.com"
+      game_community_url: "https://www.skland.com/game/endfield?cateId=12"
+    paths:
+      engine_log_path: "%localappdatalow%/Hypergryph/Endfield"
+      engine_crash_dumps_path: "%temp%/Hypergryph/Endfield"

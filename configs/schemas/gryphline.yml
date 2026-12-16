@@ -1,0 +1,54 @@
+extends: common
+templates:
+  md5: &md5
+    "^(?!$)(?!md5:)": "md5:"
+game_manifest:
+  display_name: "@static.display_name"
+  description: "@static.description"
+  asset_info:
+    game_icon_url: "@static.assets.game_icon_url"
+    game_hero_url: "@static.assets.game_hero_url"
+    game_background_url: "launcher.proxy_rsps[kind=get_main_bg_image].get_main_bg_image_rsp.main_bg_image.url"
+    game_live_background_url: "launcher.proxy_rsps[kind=get_main_bg_image].get_main_bg_image_rsp.main_bg_image.video_url"
+  paths: "@static.paths"
+  scenario_config: "@static.scenarios"
+  latest_version: "latest.version"
+  version_list:
+    when: "latest.version exists"
+    items:
+      - version: "latest.version"
+        game_package:
+          full:
+            each: "latest.pkg.packs[*]"
+            file_url: "url"
+            file_hash:
+              from: "md5"
+              replace: *md5
+            compressed_size: "package_size"
+            decompressed_size: "package_size"
+            resource_base_url: "latest.pkg.file_path"
+          diff:
+            each: "patch[*]"
+            expand: "@parent.patch.patches[*]"
+            file_url: "url"
+            file_hash:
+              from: "md5"
+              replace: *md5
+            compressed_size: "package_size"
+            decompressed_size: "package_size"
+            from_version: "@parent.request_version"
+            archive_password: "@parent.patch.cd_key"
+            resource_base_url: "@parent.pkg.file_path"
+  preload:
+    when: "preload.pre_patch.version exists"
+    version: "preload.pre_patch.version"
+    game_package:
+      diff:
+        each: "preload.pre_patch.patches[*]"
+        file_url: "url"
+        file_hash:
+          from: "md5"
+          replace: *md5
+        compressed_size: "package_size"
+        decompressed_size: "package_size"
+        from_version: "preload.request_version"

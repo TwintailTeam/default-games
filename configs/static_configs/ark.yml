@@ -1,0 +1,68 @@
+assets:
+  game_icon_url: "https://cdn2.steamgriddb.com/icon/7298332f04ac004a0ca44cc69ecf6f6b.png"
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/291806ebb9de8fe92dc92a02a2b46b5a.jpg"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_RAW
+  patch_mode: GAME_DOWNLOAD_MODE_RAW
+  repair_mode: GAME_DOWNLOAD_MODE_RAW
+  preload_mode: GAME_DOWNLOAD_MODE_RAW
+graphics_api:
+  - display_name: "DirectX 11"
+    engine_argument: "-force-d3d11"
+  - display_name: "DirectX 12"
+    engine_argument: "-force-d3d12"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+features:
+  graphics_api: true
+  proton_compat_fixes: true
+  disable_umu: true
+  enable_repair: true
+  enable_patch: true
+  discord_rpc: true
+proton_compat_verbs: ["noxalia"]
+discord:
+  detectable_client_id: "1441993124996972685"
+developer:
+  developer_name: "Hypergryph"
+  publisher_name: "Yostar"
+  developer_website_url: "https://www.hypergryph.com"
+  publisher_website_url: "https://www.yostar.net"
+  game_community_url: "https://www.skport.com/game/arknights?cateId=1019"
+regions:
+  cn:
+    display_name: "明日方舟"
+    description: "《明日方舟》是一款魔物主题的策略手游。在游戏中，玩家将管理一艘满载“魔物干员”的方舟，为调查来源神秘的矿石灾难而踏上旅途。"
+    developer:
+      publisher_name: "Hypergryph"
+      publisher_website_url: "https://www.hypergryph.com"
+      game_community_url: "https://www.skland.com/game/arknights?cateId=1"
+    download:
+      download_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+      patch_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+      preload_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+    paths:
+      main_executable: "Arknights.exe"
+      engine_log_path: "%localappdatalow%/HyperGryph/Arknights"
+      engine_crash_dumps_path: "%temp%/HyperGryph/Arknights/Crashes"
+  global:
+    display_name: "Arknights"
+    description: "A strategy RPG where you join Rhodes Island, a pharmaceutical company that fights both a deadly infection and the unrest it leaves in its wake. Recruit and train Operators to protect the innocent."
+    paths:
+      engine_log_path: "%localappdatalow%/Yostar/Arknights_EN"
+      engine_crash_dumps_path: "%temp%/Yostar/Arknights_EN/Crashes"
+  jp:
+    display_name: "アークナイツ"
+    description: "美麗なイラストと豪華声優陣によるキャラクターで彩られる本格戦略タワーディフェンス。"
+    developer:
+      publisher_website_url: "https://www.yostar.co.jp"
+    paths:
+      engine_log_path: "%localappdatalow%/Yostar/Arknights_JP"
+      engine_crash_dumps_path: "%temp%/Yostar/Arknights_JP/Crashes"
+  kr:
+    display_name: "명일방주"
+    description: "어반 판타지 전략 디펜스 게임. 지형과 특성을 살린 당신만의 전략으로 적들을 막아내십시오!"
+    paths:
+      engine_log_path: "%localappdatalow%/Yostar/Arknights_KR"
+      engine_crash_dumps_path: "%temp%/Yostar/Arknights_KR/Crashes"

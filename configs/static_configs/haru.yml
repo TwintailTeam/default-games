@@ -1,0 +1,55 @@
+assets:
+  game_icon_url: "https://cdn2.steamgriddb.com/icon/25ad9ce1aa05cd81fbe57b5e9434ed28/32/512x512.png"
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/b3c9c6b625569ed94bf0c160583537c9.png"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_RAW
+  patch_mode: GAME_DOWNLOAD_MODE_RAW
+  repair_mode: GAME_DOWNLOAD_MODE_RAW
+  preload_mode: GAME_DOWNLOAD_MODE_RAW
+graphics_api:
+  - display_name: "DirectX 11"
+    engine_argument: "-force-d3d11"
+  - display_name: "DirectX 12"
+    engine_argument: "-force-d3d12"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+features:
+  graphics_api: true
+  winetricks_fixes: true
+  steam_importable: true
+  proton_compat_fixes: true
+  disable_umu: true
+  enable_preload: true
+  enable_repair: true
+  enable_patch: true
+  discord_rpc: true
+  discord_linking: true
+winetricks_verbs: ["vcrun2022", "corefonts"]
+steam:
+  steamapi64_dll_path: "PGR_Data/Plugins/steam_api64.dll"
+proton_compat_verbs: ["noxalia"]
+discord:
+  detectable_client_id: "1442737615211069602"
+developer:
+  developer_name: "Kuro Games"
+  publisher_name: "Kuro Games"
+  developer_website_url: "https://www.kurogames.com"
+  publisher_website_url: "https://www.kurogames.com"
+regions:
+  global:
+    display_name: "Punishing Gray Raven"
+    description: "A fast-paced sci-fi action RPG. As commandant of the Gray Raven squad, lead elite Construct soldiers against the Corrupted and reclaim an Earth overrun by the Punishing virus."
+    developer:
+      game_community_url: "https://discord.gg/pgr"
+    paths:
+      screenshots_path: "%localappdatalow%/kurogame/PGR/PhotoAlbum"
+      engine_log_path: "%localappdatalow%/kurogame/PGR/log"
+  cn:
+    display_name: "战双帕弥什"
+    description: "《战双帕弥什》是一款末世科幻题材的3D动作手游。您在游戏中将化身为指挥官，带领人类最后的希望——仿生人形「构造体」，共同对抗被「帕弥什」病毒感染的机械大军。"
+    developer:
+      game_community_url: "https://www.kurobbs.com/pns/official"
+    paths:
+      screenshots_path: "%localappdatalow%/kurogame/战双帕弥什/PhotoAlbum"
+      engine_log_path: "%localappdatalow%/kurogame/战双帕弥什/log"

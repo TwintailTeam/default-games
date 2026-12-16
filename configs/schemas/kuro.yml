@@ -1,0 +1,60 @@
+extends: common
+templates:
+  package: &package
+    file_url:
+      from: "indexFile"
+      extract:
+        regex: "^(.+)$"
+        as: "${cdn}/$1"
+    file_hash:
+      from: "indexFileMd5"
+      replace:
+        "^(?!$)(?!md5:)": "md5:"
+    compressed_size: "size"
+    decompressed_size: "unCompressSize"
+    resource_base_url:
+      from: "baseUrl"
+      extract:
+        regex: "^(.+?)/?$"
+        as: "${cdn}/$1"
+    scenarios: "@static.scenarios[id={@key}].id | @static.scenarios[*].id"
+game_manifest:
+  display_name: "@static.display_name"
+  description: "@static.description"
+  asset_info:
+    game_icon_url: "@static.assets.game_icon_url"
+    game_hero_url: "@static.assets.game_hero_url"
+    game_background_url: "background.firstFrameImage"
+    game_live_background_url:
+      when: "background.backgroundFileType == 2"
+      from: "background.backgroundFile"
+  paths:
+    main_executable: "game.${cfg}keyFileCheckList[0]"
+    screenshots_path: "@static.paths.screenshots_path"
+    engine_log_path: "@static.paths.engine_log_path"
+    engine_crash_dumps_path: "@static.paths.engine_crash_dumps_path"
+  scenario_config: "@static.scenarios"
+  latest_version: "${main_version}"
+  preload:
+    when: "${preload_gate} exists"
+    version: "${preload_version}"
+    game_package:
+      full:
+        each: "${preload_packs}"
+        <<: *package
+      diff:
+        each: "${preload_patches}"
+        <<: *package
+        from_version: "version"
+  version_list:
+    when: "${main_gate} exists"
+    items:
+      - version: "${main_version}"
+        game_package:
+          full:
+            each: "${main_packs}"
+            <<: *package
+          diff:
+            each: "${main_patches}"
+            <<: *package
+            from_version: "version"

@@ -1,0 +1,46 @@
+extends: common
+templates:
+  md5: &md5
+    "^(?!$)(?!md5:)": "md5:"
+game_manifest:
+  display_name:
+    from: "game.name"
+    replace:
+      "[:：]": ""
+      " {2,}": " "
+  description: "@static.description"
+  asset_info:
+    game_icon_url: "@static.assets.game_icon_url"
+    game_hero_url: "@static.assets.game_hero_url"
+    game_background_url: "game.mainBgImageUrl"
+    game_live_background_url: "@static.assets.game_live_background_url"
+  paths:
+    main_executable: "build.executeFileName"
+    screenshots_path: "@static.paths.screenshots_path"
+    engine_log_path: "@static.paths.engine_log_path"
+    engine_crash_dumps_path: "@static.paths.engine_crash_dumps_path"
+  scenario_config: "@static.scenarios"
+  latest_version: "build.buildVersion"
+  version_list:
+    when: "build.buildVersion exists"
+    items:
+      - version: "build.buildVersion"
+        build_sequence: "build.buildSeq"
+        game_package:
+          full:
+            items:
+              - file_url: "build.buildDownloadUrl"
+                file_hash:
+                  from: "build.buildFileHash"
+                  replace: *md5
+                compressed_size: "build.buildFileSizeByte"
+                decompressed_size: "build.buildFullSizeByte"
+          diff:
+            each: "build.partialFileList[*]"
+            file_url: "downloadUrl"
+            file_hash:
+              from: "fileHash"
+              replace: *md5
+            compressed_size: "fileSizeByte"
+            decompressed_size: "fullSizeByte"
+            from_version: "game.buildList[buildSeq={targetBuildSeq}].buildVersion | targetBuildSeq"

@@ -1,0 +1,26 @@
+regions:
+  global:
+    name: Global
+    vars:
+      api: "https://us-api.yongshigame.com/game-website-server/pass/sdk"
+  cn:
+    name: China
+    enabled: false
+    vars:
+      api: "https://open.ys4fun.com/game-website-server/pass/sdk"
+catalog:
+  mode: static
+  entries:
+    aethergazer:
+      vars:
+        game_id: "1"
+sources:
+  index:
+    url: "${api}/get_index_config?gameId=${game_id}"
+    expect: "errorCode == '0'"
+    root: "data"
+  version:
+    url: "${api}/get_update_version?gameId=${game_id}"
+    expect: "errorCode == '0'"
+    root: "data"
+    required: true

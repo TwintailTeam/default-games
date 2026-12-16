@@ -1,0 +1,64 @@
+vars:
+  launcher_version: "1.8.1"
+  salt: "DE7108E9B2842FD460F4777702727869"
+http:
+  user_agent: "axios/1.5.0"
+  headers:
+    content-type: "application/json;charset=UTF-8"
+auth:
+  type: yostar_md5
+  header: Authorization
+  game_tag: "${game_tag}"
+  version: "${launcher_version}"
+  salt: "${salt}"
+regions:
+  global:
+    name: Global
+    vars:
+      api: "https://api-launcher-en.yo-star.com"
+      tag_suffix: "EN"
+  jp:
+    name: Japan
+    vars:
+      api: "https://api-launcher-jp.yo-star.com"
+      tag_suffix: "JP"
+  kr:
+    name: Korea
+    vars:
+      api: "https://api-launcher-kr.yo-star.com"
+      tag_suffix: "KR"
+catalog:
+  mode: static
+  entries:
+    ark:
+      vars:
+        game_tag: "Arknights_${tag_suffix}"
+    ss:
+      vars:
+        game_tag: "StellaSora_${tag_suffix}"
+sources:
+  game:
+    url: "${api}/api/launcher/game/config"
+    expect: "code == 200"
+    root: "data"
+    required: true
+  base:
+    url: "${api}/api/launcher/base/config"
+    expect: "code == 200"
+    root: "data"
+  cdn:
+    url: "${api}/api/launcher/advanced/game/download/cdn"
+    expect: "code == 200"
+    root: "data"
+  file_list:
+    url: "${api}/api/launcher/game/config/json?version=${version}&file_path=${file_path}"
+    expect: "code == 200"
+    root: "data"
+    params:
+      version: "game.game_latest_version"
+      file_path: "game.game_latest_file_path"
+  zip_index:
+    url: "${index_url}"
+    required: true
+    params:
+      index_url: "file_list.url"

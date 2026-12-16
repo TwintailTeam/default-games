@@ -1,0 +1,22 @@
+extends: common
+game_manifest:
+  display_name: "@static.display_name"
+  description: "@static.description"
+  asset_info:
+    game_icon_url: "@static.assets.game_icon_url"
+    game_hero_url: "@static.assets.game_hero_url"
+    game_background_url: "index.versionImage"
+    game_live_background_url: "@static.assets.game_live_background_url"
+  paths: "@static.paths"
+  scenario_config: "@static.scenarios"
+  latest_version: "version.gameUpdateInfo.currentVersion"
+  version_list:
+    when: "version.gameUpdateInfo.downloadUrl exists"
+    items:
+      - version: "version.gameUpdateInfo.currentVersion"
+        game_package:
+          full:
+            items:
+              - file_url: "version.gameUpdateInfo.downloadUrl"
+                compressed_size: "version.gameUpdateInfo.zipFileSize"
+                decompressed_size: "version.gameUpdateInfo.unzipFileSize"

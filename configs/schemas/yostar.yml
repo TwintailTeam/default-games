@@ -1,0 +1,34 @@
+extends: common
+game_manifest:
+  display_name: "@static.display_name"
+  description: "@static.description"
+  asset_info:
+    game_icon_url: "@static.assets.game_icon_url"
+    game_hero_url: "@static.assets.game_hero_url"
+    game_background_url: "base.launcher_background_img"
+    game_live_background_url: "@static.assets.game_live_background_url"
+  paths:
+    main_executable:
+      from: "game.game_start_exe_name"
+      extract:
+        regex: "^(.*?)(?:\\.exe)?$"
+        as: "$1.exe"
+    screenshots_path: "@static.paths.screenshots_path"
+    engine_log_path: "@static.paths.engine_log_path"
+    engine_crash_dumps_path: "@static.paths.engine_crash_dumps_path"
+  scenario_config: "@static.scenarios"
+  latest_version: "game.game_latest_version"
+  version_list:
+    when: "game.game_latest_version exists"
+    items:
+      - version: "game.game_latest_version"
+        game_package:
+          full:
+            items:
+              - file_url: "file_list.url"
+                resource_base_url:
+                  join: "{cdn.primary_cdn}{zip_index.source}"
+                compressed_size:
+                  sum: "zip_index.file[*].size"
+                decompressed_size:
+                  sum: "zip_index.file[*].size"

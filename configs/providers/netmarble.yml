@@ -1,0 +1,36 @@
+vars:
+  api: "https://apis.netmarble.com/cpplauncher/api"
+http:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) NetmarbleLauncher/1.3.2 Chrome/108.0.5359.215 Electron/22.3.8 Safari/537.36"
+  headers:
+    X-NM-LAUNCHER-OS: "Windows_NT"
+    X-NM-LAUNCHER-OS-VERSION: "10.0.19044"
+    X-NM-LAUNCHER-SER-TY: "nm"
+    X-NM-API-VER: "null"
+    X-NM-LAUNCHER-IGS: ""
+    X-NM-LAUNCHER-LANG: "EN_US"
+    X-NM-LAUNCHER-AK: ""
+    X-NM-LAUNCHER-CH: "ypWjRL2aNi"
+    X-NM-LAUNCHER-ARCH: "x64"
+    X-NM-LAUNCHER-VER: "1.3.2"
+    content-type: "application/json"
+regions:
+  global:
+    name: Global
+catalog:
+  mode: static
+  entries:
+    nanagb:
+      vars:
+        game_code: "nanagb"
+        build_code: "A"
+sources:
+  build:
+    url: "${api}/game/${game_code}/builds?buildCode=${build_code}"
+    expect: "code == 0"
+    root: "data"
+    required: true
+  game:
+    url: "${api}/games/${game_code}"
+    expect: "code == 0"
+    root: "data"

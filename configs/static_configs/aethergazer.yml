@@ -1,0 +1,34 @@
+assets:
+  game_icon_url: "https://aethergazer.com/favicon.ico"
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/78a81ec93b8ba0d9513d7c450480c26b.png"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+  patch_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+  repair_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+  preload_mode: GAME_DOWNLOAD_MODE_ARCHIVE
+paths:
+  main_executable: "AetherGazer.exe"
+  engine_log_path: "%localappdatalow%/yongshi/AetherGazer"
+  engine_crash_dumps_path: "%temp%/yongshi/AetherGazer/Crashes"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+features:
+  proton_compat_fixes: true
+  disable_umu: true
+  enable_repair: true
+proton_compat_verbs: ["noxalia"]
+developer:
+  developer_name: "Yongshi"
+  publisher_name: "Yongshi"
+regions:
+  global:
+    display_name: "Aether Gazer"
+    description: "A 3D sci-fi anime action RPG. Constant war has eroded Earth's livability, forcing humanity to upload their consciousnesses to Gaea, an AI orbiting the planet."
+    developer:
+      game_community_url: "https://discord.gg/aethergazerglobal"
+  cn:
+    display_name: "深空之眼"
+    description: "《深空之眼》是一款同屏连携3D动作手游。你将化身「深空之眼」管理员，以虚拟网络世界「盖亚」为故事舞台，探索每一个原质区，结识性格各异的修正者，并组成小队直面视骸危机。"
+    developer:
+      game_community_url: "https://bbs.ys4fun.com"

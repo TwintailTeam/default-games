@@ -1,0 +1,82 @@
+assets:
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/82594fc0cf76db817bebc070481e606a.png"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_SOPHON
+  patch_mode: GAME_DOWNLOAD_MODE_SOPHON
+  repair_mode: GAME_DOWNLOAD_MODE_SOPHON
+  preload_mode: GAME_DOWNLOAD_MODE_SOPHON
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+xxmi:
+  mi_name: "srmi"
+  loader_type: GAME_XXMI_LOAD_HOOK
+features:
+  xxmi: true
+  winetricks_fixes: true
+  proton_compat_fixes: true
+  keqing_unlock: true
+  disable_umu: true
+  enable_post_install_steps: true
+  audio_package_picker: true
+  enable_post_update_steps: true
+  enable_post_repair_steps: true
+  enable_preload: true
+  enable_repair: true
+  enable_patch: true
+  enable_runner_change_steps: true
+  discord_rpc: true
+  discord_linking: true
+winetricks_verbs: ["vcrun2022"]
+proton_compat_verbs: ["noxalia"]
+keqing_unlock_options: ["72", "90", "120"]
+discord:
+  detectable_client_id: "1121201675240210523"
+post_install_steps:
+  - &sparkle_cat
+    os_policy: [OS_LINUX]
+    arch_policy: [ARCH_X86_64, ARCH_AARCH64]
+    windows_cat_file:
+      catalog_name: "sparkle-dxvk.cat"
+      guid: "{127d0a1d-4ef2-11d1-8608-00c04fc295ee}"
+      files:
+        - "%runner%/files/lib/wine/*/*-windows/*.dll"
+  - &config_ini
+    os_policy: [OS_WINDOWS, OS_LINUX]
+    arch_policy: [ARCH_X86_64, ARCH_AARCH64]
+    write_file:
+      file_path: "%game%/config.ini"
+      content: |
+        [General]
+        channel=1
+        sub_channel=${sub_channel}
+        cps=${cps}
+        game_version=%gameversion%
+        game_biz=${biz}
+post_repair_steps:
+  - *config_ini
+post_update_steps:
+  - os_policy: [OS_WINDOWS, OS_LINUX]
+    arch_policy: [ARCH_X86_64, ARCH_AARCH64]
+    replace_contents:
+      file_path: "%game%/config.ini"
+      find: "game_version=.*"
+      replace_with: "game_version=%gameversion%"
+      regex: true
+runner_change_steps:
+  - *sparkle_cat
+regions:
+  global:
+    developer:
+      developer_name: "HoYoverse"
+      publisher_name: "Cognosphere"
+      developer_website_url: "https://www.hoyoverse.com"
+      publisher_website_url: "https://www.hoyoverse.com"
+      game_community_url: "https://www.hoyolab.com/circles/6/39/official"
+  cn:
+    developer:
+      developer_name: "miHoYo"
+      publisher_name: "miHoYo"
+      developer_website_url: "https://www.mihoyo.com"
+      publisher_website_url: "https://www.mihoyo.com"
+      game_community_url: "https://www.miyoushe.com/sr/"

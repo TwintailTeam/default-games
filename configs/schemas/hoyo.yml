@@ -1,0 +1,221 @@
+extends: common
+templates:
+  single: &single "game.game_server_configs[0].package_name missing"
+  multi: &multi "game.game_server_configs[0].package_name exists"
+  scenario_split: &scenario_split "launch_config.scenario_pkg_info.full_pkg_name exists"
+  resource: &resource "branch.main.categories[category_id={category_id}].type | branch.pre_download.categories[category_id={category_id}].type == 'CATEGORY_TYPE_RESOURCE'"
+  resource_diff: &resource_diff "branch.main.categories[category_id={@parent.category_id}].type | branch.pre_download.categories[category_id={@parent.category_id}].type == 'CATEGORY_TYPE_RESOURCE'"
+  audio: &audio "branch.main.categories[category_id={category_id}].type | branch.pre_download.categories[category_id={category_id}].type == 'CATEGORY_TYPE_AUDIO'"
+  audio_diff: &audio_diff "branch.main.categories[category_id={@parent.category_id}].type | branch.pre_download.categories[category_id={@parent.category_id}].type == 'CATEGORY_TYPE_AUDIO'"
+  md5: &md5
+    "^(?!$)(?!md5:)": "md5:"
+  screenshots: &screenshots
+    from: "launch_config.game_screenshot_dir"
+    replace:
+      "\\\\": "/"
+      "^(?!$)(?!%)": "%game%/"
+  logs: &logs
+    from: "launch_config.game_log_gen_dir | launch_config.game_log_export_config.export_files[0].path"
+    replace:
+      "\\\\": "/"
+      "/[^/]*\\.[^/]*$": ""
+      "(?i)^%systemdrive%/Users/%username%": "%userprofile%"
+      "(?i)^%userprofile%/AppData/LocalLow": "%localappdatalow%"
+      "(?i)^%userprofile%/AppData/Local/Temp": "%temp%"
+  crash_dumps: &crash_dumps
+    from: "launch_config.game_crash_file_gen_dir"
+    replace:
+      "\\\\": "/"
+      "(?i)^%systemdrive%/Users/%username%": "%userprofile%"
+      "(?i)^%userprofile%/AppData/LocalLow": "%localappdatalow%"
+      "(?i)^%userprofile%/AppData/Local/Temp": "%temp%"
+  full: &full
+    file_url:
+      join: "{manifest_download.url_prefix}/{manifest.id}"
+    file_hash:
+      from: "manifest.checksum"
+      replace: *md5
+    compressed_size: "deduplicated_stats.compressed_size | stats.compressed_size"
+    decompressed_size: "deduplicated_stats.uncompressed_size | stats.uncompressed_size"
+    resource_base_url: "chunk_download.url_prefix"
+    scenarios:
+      when: *scenario_split
+      from: "branch.main.categories[category_id={category_id}].scenarios[*] | branch.pre_download.categories[category_id={category_id}].scenarios[*]"
+  diff: &diff
+    file_url:
+      join: "{@parent.manifest_download.url_prefix}/{@parent.manifest.id}"
+    file_hash:
+      from: "@parent.manifest.checksum"
+      replace: *md5
+    compressed_size: "compressed_size"
+    decompressed_size: "uncompressed_size"
+    from_version: "@key"
+    resource_base_url: "@parent.diff_download.url_prefix"
+    scenarios:
+      when: *scenario_split
+      from: "branch.main.categories[category_id={@parent.category_id}].scenarios[*] | branch.pre_download.categories[category_id={@parent.category_id}].scenarios[*]"
+  full_preload: &full_preload
+    <<: *full
+    scenarios:
+      when: *scenario_split
+      from: "branch.pre_download.categories[category_id={category_id}].scenarios[*] | branch.main.categories[category_id={category_id}].scenarios[*]"
+  diff_preload: &diff_preload
+    <<: *diff
+    scenarios:
+      when: *scenario_split
+      from: "branch.pre_download.categories[category_id={@parent.category_id}].scenarios[*] | branch.main.categories[category_id={@parent.category_id}].scenarios[*]"
+  audio_main: &audio_main
+    when: "@static.features.audio_package_picker == true"
+    each: "build_main.manifests[*]"
+    filter:
+      - *audio
+      - "matching_field matches '^[a-z]{2}-[a-z]{2}$'"
+    language: "matching_field"
+    package:
+      full:
+        each: "build_main.manifests[matching_field^={matching_field}]"
+        filter: *audio
+        <<: *full
+      diff:
+        each: "patch_main.manifests[matching_field^={matching_field}]"
+        expand: "stats[*]"
+        filter: *audio_diff
+        <<: *diff
+  audio_preload: &audio_preload
+    when: "@static.features.audio_package_picker == true"
+    each: "build_pre_download.manifests[*]"
+    filter:
+      - *audio
+      - "matching_field matches '^[a-z]{2}-[a-z]{2}$'"
+    language: "matching_field"
+    package:
+      full:
+        each: "build_pre_download.manifests[matching_field^={matching_field}]"
+        filter: *audio
+        <<: *full_preload
+      diff:
+        each: "patch_pre_download.manifests[matching_field^={matching_field}]"
+        expand: "stats[*]"
+        filter: *audio_diff
+        <<: *diff_preload
+game_manifest:
+  display_name:
+    from: "game.display.name"
+    replace:
+      "[:：]": ""
+      " {2,}": " "
+  description: "game.display.introduction"
+  asset_info:
+    game_icon_url: "game.display.icon.url"
+    game_hero_url: "@static.assets.game_hero_url"
+    game_background_url: "basic_info.backgrounds[0].background.url"
+    game_live_background_url: "basic_info.backgrounds[0].video.url"
+  paths:
+    main_executable:
+      when: *single
+      from: "launch_config.exe_file_name"
+    screenshots_path:
+      when: *single
+      <<: *screenshots
+    engine_log_path:
+      when: *single
+      <<: *logs
+    engine_crash_dumps_path:
+      when: *single
+      <<: *crash_dumps
+    variants:
+      when: *multi
+      each: "@servers"
+      key: "@server.code"
+      paths:
+        main_executable: "launch_config.exe_file_name"
+        screenshots_path: *screenshots
+        engine_log_path: *logs
+        engine_crash_dumps_path: *crash_dumps
+  scenario_config:
+    when: *scenario_split
+    items:
+      - name: { const: "Full" }
+        description: "launch_config.scenario_pkg_info.full_pkg_desc"
+        id: { const: CATEGORY_SCENARIO_FULL }
+        default: "launch_config.enable_full_pkg_recommend"
+      - name: { const: "Base" }
+        description: "launch_config.scenario_pkg_info.base_pkg_desc"
+        id: { const: CATEGORY_SCENARIO_BASE }
+        default:
+          from: "launch_config.enable_full_pkg_recommend"
+          map:
+            "true": false
+            "false": true
+  latest_version: "branch.main.tag"
+  preload:
+    when: "branch.pre_download.tag exists"
+    version: "branch.pre_download.tag"
+    game_package:
+      full:
+        when: *single
+        each: "build_pre_download.manifests[*]"
+        filter: *resource
+        <<: *full_preload
+      diff:
+        when: *single
+        each: "patch_pre_download.manifests[*]"
+        expand: "stats[*]"
+        filter: *resource_diff
+        <<: *diff_preload
+      variants:
+        when: *multi
+        each: "@servers"
+        key: "@server.code"
+        game_package:
+          full:
+            each: "build_pre_download.manifests[*]"
+            filter: *resource
+            <<: *full_preload
+          diff:
+            each: "patch_pre_download.manifests[*]"
+            expand: "stats[*]"
+            filter: *resource_diff
+            <<: *diff_preload
+        audio_package: *audio_preload
+    audio_package:
+      <<: *audio_preload
+      when:
+        - "@static.features.audio_package_picker == true"
+        - *single
+  version_list:
+    when: "branch.main.tag exists"
+    items:
+      - version: "branch.main.tag"
+        game_package:
+          full:
+            when: *single
+            each: "build_main.manifests[*]"
+            filter: *resource
+            <<: *full
+          diff:
+            when: *single
+            each: "patch_main.manifests[*]"
+            expand: "stats[*]"
+            filter: *resource_diff
+            <<: *diff
+          variants:
+            when: *multi
+            each: "@servers"
+            key: "@server.code"
+            game_package:
+              full:
+                each: "build_main.manifests[*]"
+                filter: *resource
+                <<: *full
+              diff:
+                each: "patch_main.manifests[*]"
+                expand: "stats[*]"
+                filter: *resource_diff
+                <<: *diff
+            audio_package: *audio_main
+        audio_package:
+          <<: *audio_main
+          when:
+            - "@static.features.audio_package_picker == true"
+            - *single

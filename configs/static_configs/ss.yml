@@ -1,0 +1,51 @@
+assets:
+  game_icon_url: "https://cdn2.steamgriddb.com/icon/13ed13917628a36d13badebfff372ed6.png"
+  game_hero_url: "https://cdn2.steamgriddb.com/hero/20ce78bd95ff14daaf324ef9093489f1.jpg"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_RAW
+  patch_mode: GAME_DOWNLOAD_MODE_RAW
+  repair_mode: GAME_DOWNLOAD_MODE_RAW
+  preload_mode: GAME_DOWNLOAD_MODE_RAW
+graphics_api:
+  - display_name: "DirectX 11"
+    engine_argument: "-force-d3d11"
+  - display_name: "DirectX 12"
+    engine_argument: "-force-d3d12"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+features:
+  graphics_api: true
+  proton_compat_fixes: true
+  disable_umu: true
+  enable_repair: true
+  enable_patch: true
+  discord_rpc: true
+proton_compat_verbs: ["noxalia"]
+discord:
+  detectable_client_id: "1440138512451244063"
+developer:
+  developer_name: "Yostar"
+  publisher_name: "Yostar"
+  developer_website_url: "https://www.yostar.net"
+  publisher_website_url: "https://www.yostar.net"
+  game_community_url: "https://discord.gg/stellasoraofficial"
+paths:
+  engine_log_path: "%localappdatalow%/YOSTAR (HONG KONG) LIMITED/StellaSora"
+  engine_crash_dumps_path: "%temp%/YOSTAR (HONG KONG) LIMITED/StellaSora/Crashes"
+regions:
+  global:
+    display_name: "Stella Sora"
+    description: "A free-to-play light-action fantasy RPG. Join the Trekkers to conquer mysterious labyrinths called Monoliths, explore the vibrant continent of Nova, and uncover secrets buried beneath the sands."
+  jp:
+    display_name: "ステラソラ"
+    description: "旅と日常が交差するファンタジーRPG。"
+    developer:
+      developer_website_url: "https://www.yostar.co.jp"
+      publisher_website_url: "https://www.yostar.co.jp"
+    paths:
+      engine_log_path: "%localappdatalow%/Yostar, Inc/StellaSora"
+      engine_crash_dumps_path: "%temp%/Yostar, Inc/StellaSora/Crashes"
+  kr:
+    display_name: "스텔라 소라"
+    description: "애니메이션풍 판타지 액션 어드벤처 게임. 트레커들과 함께 노바 대륙을 탐험하십시오."
