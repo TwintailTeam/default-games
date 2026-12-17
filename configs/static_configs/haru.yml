@@ -53,3 +53,21 @@ regions:
     paths:
       screenshots_path: "%localappdatalow%/kurogame/战双帕弥什/PhotoAlbum"
       engine_log_path: "%localappdatalow%/kurogame/战双帕弥什/log"
+  jp:
+    display_name: "パニグレ"
+    description: "スピード感あふれるSFアクションRPG。グレイレイヴン小隊の指揮官として精鋭の構造体を率い、侵蝕体と戦い、パニシングウイルスに覆われた地球を取り戻せ。"
+    paths:
+      screenshots_path: "%localappdatalow%/kurogame/PGR/PhotoAlbum"
+      engine_log_path: "%localappdatalow%/kurogame/PGR/log"
+  tw:
+    display_name: "戰雙帕彌什"
+    description: "快節奏的科幻動作RPG。身為灰鴉小隊的指揮官，率領精銳構造體對抗感染體，奪回被帕彌什病毒侵蝕的地球。"
+    paths:
+      screenshots_path: "%localappdatalow%/kurogame/PGR/PhotoAlbum"
+      engine_log_path: "%localappdatalow%/kurogame/PGR/log"
+  kr:
+    display_name: "퍼니싱 그레이 레이븐"
+    description: "빠른 템포의 SF 액션 RPG. 그레이 레이븐 소대의 지휘관이 되어 정예 구조체들을 이끌고 침식체에 맞서, 퍼니싱 바이러스에 뒤덮인 지구를 되찾으십시오."
+    paths:
+      screenshots_path: "%localappdatalow%/kurogame/PGR/PhotoAlbum"
+      engine_log_path: "%localappdatalow%/kurogame/PGR/log"

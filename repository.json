@@ -33,7 +33,10 @@
     "ss_kr.ttm",
     "nanagb_global.ttm",
     "aethergazer_global.ttm",
-    "aethergazer_cn.ttm"
+    "aethergazer_cn.ttm",
+    "haru_jp.ttm",
+    "haru_tw.ttm",
+    "haru_kr.ttm"
   ],
   "entries": [
     {
@@ -167,6 +170,18 @@
         {
           "display_name": "China",
           "id": "haru_cn"
+        },
+        {
+          "display_name": "Japan",
+          "id": "haru_jp"
+        },
+        {
+          "display_name": "Taiwan",
+          "id": "haru_tw"
+        },
+        {
+          "display_name": "Korea",
+          "id": "haru_kr"
         }
       ]
     },
