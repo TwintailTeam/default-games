@@ -58,6 +58,7 @@ features:
 suspend_start:
   launch_target_path: "%appdatapath%/Games.exe"
   reparent_process_target_path: "%game%/%gamexepath%"
+  install_policy: [INSTALL_SOURCE_NATIVE]
 steam:
   steamapi64_dll_path: "steam_api64.dll"
 proton_compat_verbs: ["noxalia"]

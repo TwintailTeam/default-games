@@ -36,6 +36,7 @@ post_install_steps:
   - &sparkle_cat
     os_policy: [OS_LINUX]
     arch_policy: [ARCH_X86_64, ARCH_AARCH64]
+    install_policy: [INSTALL_SOURCE_NATIVE, INSTALL_SOURCE_STEAM]
     windows_cat_file:
       catalog_name: "sparkle-dxvk.cat"
       guid: "{127d0a1d-4ef2-11d1-8608-00c04fc295ee}"
@@ -44,6 +45,7 @@ post_install_steps:
   - &config_ini
     os_policy: [OS_WINDOWS, OS_LINUX]
     arch_policy: [ARCH_X86_64, ARCH_AARCH64]
+    install_policy: [INSTALL_SOURCE_NATIVE]
     write_file:
       file_path: "%game%/config.ini"
       content: |
@@ -58,6 +60,7 @@ post_repair_steps:
 post_update_steps:
   - os_policy: [OS_WINDOWS, OS_LINUX]
     arch_policy: [ARCH_X86_64, ARCH_AARCH64]
+    install_policy: [INSTALL_SOURCE_NATIVE, INSTALL_SOURCE_STEAM]
     replace_contents:
       file_path: "%game%/config.ini"
       find: "game_version=.*"

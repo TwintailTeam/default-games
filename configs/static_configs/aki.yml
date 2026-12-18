@@ -31,6 +31,7 @@ scenarios:
 special_environment_variables:
   - "WINE_DISABLE_DISCONNECT=1"
   - "WINE_DISABLE_CRYPTSTUB=1"
+  - "SteamGameId=3513350"
 xxmi:
   mi_name: "wwmi"
   loader_type: GAME_XXMI_LOAD_INJECT
