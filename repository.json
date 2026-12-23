@@ -204,12 +204,12 @@
       "name": "Arknights",
       "regions": [
         {
-          "display_name": "China",
-          "id": "ark_cn"
-        },
-        {
           "display_name": "Global",
           "id": "ark_global"
+        },
+        {
+          "display_name": "China",
+          "id": "ark_cn"
         },
         {
           "display_name": "Japan",
