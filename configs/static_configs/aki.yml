@@ -19,15 +19,18 @@ scenarios:
     description: "Standard textures. Smallest download, suited for entry level GPUs."
     id: "sd"
     launch_arguments: "-krqlv=sd"
+    marker_path: "Client/Content/SD"
   - name: "HD"
     description: "High definition textures. The default, suited for mid range GPUs."
     id: "hd"
     launch_arguments: "-krqlv=hd"
+    marker_path: "Client/Content/HD"
     default: true
   - name: "UHD"
     description: "Ultra high definition textures. Largest download, suited for high end GPUs."
     id: "uhd"
     launch_arguments: "-krqlv=uhd"
+    marker_path: "Client/Content/UHD"
 special_environment_variables:
   - "WINE_DISABLE_DISCONNECT=1"
   - "WINE_DISABLE_CRYPTSTUB=1"

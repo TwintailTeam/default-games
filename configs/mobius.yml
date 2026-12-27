@@ -33,3 +33,4 @@ repositories:
       display_name: "@region_name"
       id: "@id"
       servers: "@servers"
+    order: [hk4e, hkrpg, nap, bh3, hyg, abc, aki, haru, beyond, ark, ss, nanagb, aethergazer]

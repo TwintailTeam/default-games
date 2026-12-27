@@ -29,6 +29,14 @@ templates:
       "(?i)^%systemdrive%/Users/%username%": "%userprofile%"
       "(?i)^%userprofile%/AppData/LocalLow": "%localappdatalow%"
       "(?i)^%userprofile%/AppData/Local/Temp": "%temp%"
+  audio_record: &audio_record
+    from: "launch_config.audio_pkg_scan_dir"
+    replace:
+      "\\\\": "/"
+  scenario_record: &scenario_record
+    from: "launch_config.local_scenario_config_path"
+    replace:
+      "\\\\": "/"
   full: &full
     file_url:
       join: "{manifest_download.url_prefix}/{manifest.id}"
@@ -123,6 +131,12 @@ game_manifest:
     engine_crash_dumps_path:
       when: *single
       <<: *crash_dumps
+    audio_lang_record_path:
+      when: *single
+      <<: *audio_record
+    scenario_record_path:
+      when: *single
+      <<: *scenario_record
     variants:
       when: *multi
       each: "@servers"
@@ -132,6 +146,8 @@ game_manifest:
         screenshots_path: *screenshots
         engine_log_path: *logs
         engine_crash_dumps_path: *crash_dumps
+        audio_lang_record_path: *audio_record
+        scenario_record_path: *scenario_record
   scenario_config:
     when: *scenario_split
     items:
