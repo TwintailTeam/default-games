@@ -6,78 +6,50 @@
     "TwintailTeam"
   ],
   "manifests": [
-    "hyg_global.ttm",
-    "abc_global.ttm",
-    "nap_global.ttm",
-    "hkrpg_global.ttm",
     "hk4e_global.ttm",
-    "bh3_global.ttm",
-    "hyg_cn.ttm",
-    "abc_cn.ttm",
-    "nap_cn.ttm",
-    "hkrpg_cn.ttm",
     "hk4e_cn.ttm",
+    "hkrpg_global.ttm",
+    "hkrpg_cn.ttm",
+    "nap_global.ttm",
+    "nap_cn.ttm",
+    "bh3_global.ttm",
     "bh3_cn.ttm",
+    "hyg_global.ttm",
+    "hyg_cn.ttm",
+    "abc_global.ttm",
+    "abc_cn.ttm",
     "aki_global.ttm",
-    "haru_global.ttm",
     "aki_cn.ttm",
+    "haru_global.ttm",
     "haru_cn.ttm",
+    "haru_jp.ttm",
+    "haru_tw.ttm",
+    "haru_kr.ttm",
     "beyond_global.ttm",
     "beyond_cn.ttm",
-    "ark_cn.ttm",
     "ark_global.ttm",
-    "ss_global.ttm",
+    "ark_cn.ttm",
     "ark_jp.ttm",
-    "ss_jp.ttm",
     "ark_kr.ttm",
+    "ss_global.ttm",
+    "ss_jp.ttm",
     "ss_kr.ttm",
     "nanagb_global.ttm",
     "aethergazer_global.ttm",
-    "aethergazer_cn.ttm",
-    "haru_jp.ttm",
-    "haru_tw.ttm",
-    "haru_kr.ttm"
+    "aethergazer_cn.ttm"
   ],
   "entries": [
     {
-      "key": "hyg",
-      "name": "Petit Planet",
+      "key": "hk4e",
+      "name": "Genshin Impact",
       "regions": [
         {
           "display_name": "Global",
-          "id": "hyg_global"
+          "id": "hk4e_global"
         },
         {
           "display_name": "China",
-          "id": "hyg_cn"
-        }
-      ]
-    },
-    {
-      "key": "abc",
-      "name": "Honkai Nexus Anima",
-      "regions": [
-        {
-          "display_name": "Global",
-          "id": "abc_global"
-        },
-        {
-          "display_name": "China",
-          "id": "abc_cn"
-        }
-      ]
-    },
-    {
-      "key": "nap",
-      "name": "Zenless Zone Zero",
-      "regions": [
-        {
-          "display_name": "Global",
-          "id": "nap_global"
-        },
-        {
-          "display_name": "China",
-          "id": "nap_cn"
+          "id": "hk4e_cn"
         }
       ]
     },
@@ -96,16 +68,16 @@
       ]
     },
     {
-      "key": "hk4e",
-      "name": "Genshin Impact",
+      "key": "nap",
+      "name": "Zenless Zone Zero",
       "regions": [
         {
           "display_name": "Global",
-          "id": "hk4e_global"
+          "id": "nap_global"
         },
         {
           "display_name": "China",
-          "id": "hk4e_cn"
+          "id": "nap_cn"
         }
       ]
     },
@@ -142,6 +114,34 @@
         {
           "display_name": "China",
           "id": "bh3_cn"
+        }
+      ]
+    },
+    {
+      "key": "hyg",
+      "name": "Petit Planet",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "hyg_global"
+        },
+        {
+          "display_name": "China",
+          "id": "hyg_cn"
+        }
+      ]
+    },
+    {
+      "key": "abc",
+      "name": "Honkai Nexus Anima",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "abc_global"
+        },
+        {
+          "display_name": "China",
+          "id": "abc_cn"
         }
       ]
     },
