@@ -36,7 +36,8 @@
     "ss_kr.ttm",
     "nanagb_global.ttm",
     "aethergazer_global.ttm",
-    "aethergazer_cn.ttm"
+    "aethergazer_cn.ttm",
+    "silverpalace_global.ttm"
   ],
   "entries": [
     {
@@ -260,6 +261,16 @@
         {
           "display_name": "China",
           "id": "aethergazer_cn"
+        }
+      ]
+    },
+    {
+      "key": "silverpalace",
+      "name": "Silver Palace",
+      "regions": [
+        {
+          "display_name": "Global",
+          "id": "silverpalace_global"
         }
       ]
     }

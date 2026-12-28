@@ -1,0 +1,30 @@
+extends: common
+game_manifest:
+  display_name: "@static.display_name"
+  description: "@static.description"
+  asset_info: "@static.assets"
+  paths: "@static.paths"
+  scenario_config: "@static.scenarios"
+  latest_version: "game.version.current"
+  version_list:
+    when: "package.version exists"
+    items:
+      - version: "package.version"
+        game_package:
+          full:
+            items:
+              - file_url:
+                  join: "{game.mainPackageCdnNodes[0]}{game.fileListManifest.manifestFileUrl}"
+                file_hash:
+                  from: "game.fileListManifest.manifestFileMd5"
+                  replace:
+                    "^(?!$)(?!md5:)": "md5:"
+                resource_base_url:
+                  from: "game.mainPackageCdnNodes[0]"
+                  extract:
+                    regex: "^(.+?)/?$"
+                    as: "$1"
+                compressed_size:
+                  sum: "package.files[*].size"
+                decompressed_size:
+                  sum: "package.files[*].size"

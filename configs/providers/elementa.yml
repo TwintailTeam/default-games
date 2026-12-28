@@ -1,0 +1,42 @@
+vars:
+  server_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ8VBykKJbU402qE1GM6+3Z7D4P+PDhuzi9ibuJzpNXCtsThy+I4c5DQhzA9OkjWq3QU+4TFoXU3f4lluzsACPg=="
+  sign_key: "dnMwVTlKbzFJejNUcEVmblRPUkhtN0Vo"
+  manifest_key: "vs0U9Jo1Iz3TpEfnTORHm7Eh"
+  manifest_iv: "1aORFg5tC2AT5MBM"
+regions:
+  global:
+    name: Global
+    vars:
+      api: "https://launch-server-ob.silverpalacegame.com"
+catalog:
+  mode: static
+  entries:
+    silverpalace: {}
+sources:
+  game:
+    url: "${api}/api/v2/launch/getGameDataV7"
+    method: POST
+    body:
+      appId: "silver"
+      baseVersion: ""
+      clientIp: ""
+      env: ""
+      launchPlatform: "official"
+      region: ""
+    auth:
+      type: elementa_lys
+      server_pubkey: "${server_pubkey}"
+      sign_key: "${sign_key}"
+    expect: "version.current exists and fileListManifest.manifestFileUrl exists"
+    required: true
+  package:
+    url: "${cdn}${manifest_path}"
+    auth:
+      type: elementa_manifest
+      key: "${manifest_key}"
+      iv: "${manifest_iv}"
+    params:
+      cdn: "game.mainPackageCdnNodes[0]"
+      manifest_path: "game.fileListManifest.manifestFileUrl"
+    expect: "version exists and files exists"
+    required: true

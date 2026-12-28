@@ -1,0 +1,36 @@
+assets:
+  game_icon_url: "https://silverpalace.elementagames.com/favicon.ico"
+  game_hero_url: "https://s.elementagames.com/uploads/file/20261212/6fae7887ce80e3f953580af4b50520c5.jpg"
+  game_background_url: "https://s.elementagames.com/uploads/file/20261212/6fae7887ce80e3f953580af4b50520c5.jpg"
+download:
+  download_mode: GAME_DOWNLOAD_MODE_RAW
+  patch_mode: GAME_DOWNLOAD_MODE_RAW
+  repair_mode: GAME_DOWNLOAD_MODE_RAW
+  preload_mode: GAME_DOWNLOAD_MODE_RAW
+paths:
+  main_executable: "SilverPalaceClient.exe"
+  engine_log_path: "%game%/SilverPalace/Saved/Logs"
+graphics_api:
+  - display_name: "DirectX 11"
+    engine_argument: "-dx11"
+  - display_name: "DirectX 12"
+    engine_argument: "-dx12"
+special_environment_variables:
+  - "WINE_DISABLE_DISCONNECT=1"
+  - "WINE_DISABLE_CRYPTSTUB=1"
+features:
+  graphics_api: true
+  proton_compat_fixes: true
+  disable_umu: true
+  enable_repair: true
+  enable_patch: true
+proton_compat_verbs: ["noxalia"]
+developer:
+  developer_name: "Silver Studio"
+  publisher_name: "Elementa Games"
+  developer_website_url: "https://www.elementagames.com"
+  publisher_website_url: "https://www.elementagames.com"
+regions:
+  global:
+    display_name: "Silver Palace"
+    description: "An open-world detective action RPG from Elementa Games. Take on cases across the industrial city of Silvernia and fight through its rival factions."

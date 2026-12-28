@@ -5,6 +5,7 @@ providers:
   - yostar
   - netmarble
   - aethergazer
+  - elementa
 http:
   connect_timeout_ms: 10000
   request_timeout_ms: 60000
@@ -33,4 +34,4 @@ repositories:
       display_name: "@region_name"
       id: "@id"
       servers: "@servers"
-    order: [hk4e, hkrpg, nap, bh3, hyg, abc, aki, haru, beyond, ark, ss, nanagb, aethergazer]
+    order: [hk4e, hkrpg, nap, bh3, hyg, abc, aki, haru, beyond, ark, ss, nanagb, aethergazer, silverpalace]
