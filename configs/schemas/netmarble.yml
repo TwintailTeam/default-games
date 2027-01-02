@@ -9,7 +9,7 @@ game_manifest:
       "[:：]": ""
       " {2,}": " "
   description: "@static.description"
-  asset_info:
+  asset_info: &assets
     game_icon_url: "@static.assets.game_icon_url"
     game_hero_url: "@static.assets.game_hero_url"
     game_background_url: "game.mainBgImageUrl"
@@ -26,6 +26,8 @@ game_manifest:
     items:
       - version: "build.buildVersion"
         build_sequence: "build.buildSeq"
+        # Each version keeps the assets that were live while it was current
+        asset_info: *assets
         game_package:
           full:
             items:

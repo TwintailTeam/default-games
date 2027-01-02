@@ -21,7 +21,7 @@ templates:
 game_manifest:
   display_name: "@static.display_name"
   description: "@static.description"
-  asset_info:
+  asset_info: &assets
     game_icon_url: "@static.assets.game_icon_url"
     game_hero_url: "@static.assets.game_hero_url"
     game_background_url: "background.firstFrameImage"
@@ -50,6 +50,8 @@ game_manifest:
     when: "${main_gate} exists"
     items:
       - version: "${main_version}"
+        # Each version keeps the assets that were live while it was current
+        asset_info: *assets
         game_package:
           full:
             each: "${main_packs}"

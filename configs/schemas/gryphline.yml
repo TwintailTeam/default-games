@@ -5,7 +5,7 @@ templates:
 game_manifest:
   display_name: "@static.display_name"
   description: "@static.description"
-  asset_info:
+  asset_info: &assets
     game_icon_url: "@static.assets.game_icon_url"
     game_hero_url: "@static.assets.game_hero_url"
     game_background_url: "launcher.proxy_rsps[kind=get_main_bg_image].get_main_bg_image_rsp.main_bg_image.url"
@@ -17,6 +17,8 @@ game_manifest:
     when: "latest.version exists"
     items:
       - version: "latest.version"
+        # Each version keeps the assets that were live while it was current
+        asset_info: *assets
         game_package:
           full:
             each: "latest.pkg.packs[*]"
